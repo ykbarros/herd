@@ -1373,12 +1373,12 @@ const MODES = {
     ]; }
   },
   green: {
-    get name() { return L("Green Team Wins", "초록 팀"); }, color: "var(--m-green)", min: 3, max: 20,
-    get pitch() { return L("Fill in the blank, pick this or that, or choose from a list. Give the most popular answer to get on the Green Team and stay there.", "빈칸을 채우거나 보기에서 고르세요. 가장 많이 나온 답을 맞혀서 초록 팀에 들어가고, 계속 버티세요."); },
+    get name() { return L("Green Team Wins", "초록팀 우승"); }, color: "var(--m-green)", min: 3, max: 20,
+    get pitch() { return L("Fill in the blank, pick this or that, or choose from a list. Give the most popular answer to get on the Green Team and stay there.", "빈칸을 채우거나 보기에서 고르세요. 가장 많이 나온 답을 맞혀서 초록팀에 들어가고, 계속 버티세요."); },
     get rules() { return [
-      L("Everyone starts on the <b>Orange Team</b> and secretly answers the same question.", "모두 <b>주황 팀</b>에서 시작해요. 같은 질문에 몰래 답하세요."),
-      L("Everyone with the <b>most popular answer</b> joins the Green Team. Everyone else goes to Orange. If two answers tie for most popular, everyone goes Orange.", "<b>가장 많이 나온 답</b>을 쓴 사람은 초록 팀으로 가고, 나머지는 주황 팀으로 가요. 1위가 둘이면 모두 주황 팀이에요."),
-      L("Joining Green from Orange scores <b>1 point</b>. Staying on Green scores <b>2 points</b>. Orange scores nothing.", "주황 팀에서 초록 팀으로 옮기면 <b>1점</b>, 초록 팀에 그대로 남으면 <b>2점</b>이에요. 주황 팀은 점수가 없어요."),
+      L("Everyone starts on the <b>Orange Team</b> and secretly answers the same question.", "모두 <b>주황팀</b>에서 시작해요. 같은 질문에 몰래 답하세요."),
+      L("Everyone with the <b>most popular answer</b> joins the Green Team. Everyone else goes to Orange. If two answers tie for most popular, everyone goes Orange.", "<b>가장 많이 나온 답</b>을 쓴 사람은 초록팀으로 가고, 나머지는 주황팀으로 가요. 1위가 둘이면 모두 주황팀이에요."),
+      L("Joining Green from Orange scores <b>1 point</b>. Staying on Green scores <b>2 points</b>. Orange scores nothing.", "주황팀에서 초록팀으로 옮기면 <b>1점</b>, 초록팀에 그대로 남으면 <b>2점</b>이에요. 주황팀은 점수가 없어요."),
       L("Questions are a mix of fill in the blank, this or that, and multiple choice. Most points after the last round wins.", "빈칸 채우기, 둘 중 하나, 보기 고르기가 섞여 나와요. 마지막 라운드까지 점수가 가장 높은 사람이 이겨요.")
     ]; }
   }
@@ -1449,7 +1449,7 @@ function markSeen(kind, i) {
   if (s.length >= DECK[kind].length) s = [i];
   store.set("herd-seen-" + kind, s);
 }
-// the kind of question each round asks; ${L(`Green Team Wins`, `초록 팀`)} deals the three kinds evenly, shuffled
+// the kind of question each round asks; ${L(`Green Team Wins`, `초록팀 우승`)} deals the three kinds evenly, shuffled
 function kindSeq(mode, rounds) {
   if (mode === "herd") return ["herd"];
   const per = Math.ceil(rounds / 3);
@@ -1873,7 +1873,7 @@ function answerInput(g, pid) {
   return `<div class="opts ${opts.length === 2 ? "two" : ""}" role="group">${opts.map((o, i) =>
     `<button class="opt" data-a="choose" data-v="${pid}:${i}" aria-pressed="${cur === i}">${opts.length > 2 ? `<span class="k">${"ABCD"[i]}</span>` : ""}<span>${esc(o)}</span></button>`).join("")}</div>`;
 }
-// standings: cows (+ pink cow) for Herd Mentality, points and team for ${L(`Green Team Wins`, `초록 팀`)}
+// standings: cows (+ pink cow) for Herd Mentality, points and team for ${L(`Green Team Wins`, `초록팀 우승`)}
 function standings(g, showDelta) {
   const rows = g.roster.slice().sort((a, b) => g.score[b] - g.score[a] || nm(a).localeCompare(nm(b)));
   const top = Math.max(...rows.map(p => g.score[p]));
@@ -1884,7 +1884,7 @@ function standings(g, showDelta) {
       if (g.pink === p) tag = `<span class="pinkcow">${L(`Pink cow`, `분홍 소`)}</span>`;
       if (showDelta && g.res && g.res.gain.includes(p)) d = `<span class="d plus">+1</span>`;
     } else {
-      tag = `<span class="tm ${g.green[p] ? "g" : ""}" aria-label="${L(`${g.green[p] ? "Green" : "Orange"} Team`, `${g.green[p] ? "초록" : "주황"} 팀`)}"></span>`;
+      tag = `<span class="tm ${g.green[p] ? "g" : ""}" aria-label="${L(`${g.green[p] ? "Green" : "Orange"} Team`, `${g.green[p] ? "초록" : "주황"}팀`)}"></span>`;
       if (showDelta && g.res && g.res.delta[p]) d = `<span class="d plus">+${g.res.delta[p]}</span>`;
     }
     const lead = g.score[p] === top && top > 0;
@@ -2070,10 +2070,10 @@ function revealBanner(g) {
     }
     return h;
   }
-  if (!herd) return `<div class="banner bad"><span class="big">${L(`Everyone's Orange`, `모두 주황 팀`)}</span>${g.groups.length && g.groups[0].length >= 2 ? L("It's a tie for most popular, so nobody goes Green.", "1위가 둘이라 아무도 초록 팀에 못 가요.") : L("Nobody matched, so nobody goes Green.", "같은 답이 없어서 아무도 초록 팀에 못 가요.")}</div>`;
+  if (!herd) return `<div class="banner bad"><span class="big">${L(`Everyone's Orange`, `모두 주황팀`)}</span>${g.groups.length && g.groups[0].length >= 2 ? L("It's a tie for most popular, so nobody goes Green.", "1위가 둘이라 아무도 초록팀에 못 가요.") : L("Nobody matched, so nobody goes Green.", "같은 답이 없어서 아무도 초록팀에 못 가요.")}</div>`;
   const stayed = herd.filter(p => g.res.before[p]), joined = herd.filter(p => !g.res.before[p]);
   return `<div class="banner good"><span class="big">“${esc(groupLabel(g, herd))}”</span>
-    ${stayed.length ? `${L(`Stay Green, +2: ${names(stayed)}`, `초록 팀 유지, +2: ${names(stayed)}`)}<br>` : ""}${joined.length ? L(`Join Green, +1: ${names(joined)}`, `초록 팀 합류, +1: ${names(joined)}`) : ""}</div>`;
+    ${stayed.length ? `${L(`Stay Green, +2: ${names(stayed)}`, `초록팀 유지, +2: ${names(stayed)}`)}<br>` : ""}${joined.length ? L(`Join Green, +1: ${names(joined)}`, `초록팀 합류, +1: ${names(joined)}`) : ""}</div>`;
 }
 
 /* ---------- game over ---------- */
@@ -2163,6 +2163,13 @@ document.addEventListener("compositionstart", () => { Ime.on = true; });
 document.addEventListener("compositionend", () => { Ime.on = false; });
 document.addEventListener("input", () => { Ime.last = Date.now(); }, true);
 document.addEventListener("click", () => Ime.done(), true);
+// Room codes are A to Z. With the keyboard left in Korean, read each Hangul letter as the key it sits on: ㅂㅈㄷㄱ is QWER.
+const HANGUL_KEYS = Object.fromEntries("ㅂQ ㅃQ ㅈW ㅉW ㄷE ㄸE ㄱR ㄲR ㅅT ㅆT ㅛY ㅕU ㅑI ㅐO ㅒO ㅔP ㅖP ㅁA ㄴS ㅇD ㄹF ㅎG ㅗH ㅓJ ㅏK ㅣL ㅋZ ㅌX ㅊC ㅍV ㅠB ㅜN ㅡM ㅘHK ㅙHO ㅚHL ㅝNJ ㅞNP ㅟNL ㅢML ㄳRT ㄵSW ㄶSG ㄺFR ㄻFA ㄼFQ ㄽFT ㄾFX ㄿFV ㅀFG ㅄQT".split(" ").map(x => [x[0], x.slice(1)]));
+const roomCode = s => String(s).replace(/[가-힣]/g, c => {
+  const n = c.charCodeAt(0) - 0xac00;
+  return "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"[Math.floor(n / 588)] + "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"[Math.floor(n % 588 / 28)] + ("ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"[n % 28 - 1] || "");
+}).replace(/[ㄱ-ㅣ]/g, c => HANGUL_KEYS[c] || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+document.addEventListener("compositionend", e => { if (e.target.id === "joincode") { e.target.value = roomCode(e.target.value); U.drafts.joincode = e.target.value; } });
 
 let lastKey = "";
 function render() {
@@ -2270,11 +2277,11 @@ async function resume() {
 
 document.addEventListener("input", e => {
   const t = e.target; if (!t.id) return;
-  if (t.id === "joincode") t.value = t.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+  if (t.id === "joincode" && !(e.isComposing && /[ㄱ-ㅣ가-힣]/.test(t.value))) t.value = roomCode(t.value);
   U.drafts[t.id] = t.value;
 });
 document.addEventListener("keydown", e => {
-  if (e.key !== "Enter" || !e.target.id || e.isComposing) return;   // that Enter only finishes a Korean syllable
+  if (e.key !== "Enter" || !e.target.id || e.keyCode === 229) return;   // 229: the keyboard used that Enter to finish a syllable. The Done key on phones sends 13 and should submit.
   Ime.done();
   const id = e.target.id;
   if (id === "newname") addName();
@@ -2309,7 +2316,7 @@ function handle(a, v, el) {
     }
     case "createRoom": createRoom(); return;
     case "joinRoom": {
-      const code = String(U.drafts.joincode ?? U.joinCode).toUpperCase(), name = cleanName(U.drafts.joinname ?? U.name);
+      const code = roomCode(U.drafts.joincode ?? U.joinCode), name = cleanName(U.drafts.joinname ?? U.name);
       if (code.length !== 4) { U.err = L("Room codes are 4 letters.", "방 코드는 알파벳 네 글자예요."); render(); return; }
       if (!name) { U.err = L("Enter your name.", "이름을 입력하세요."); render(); return; }
       U.joinCode = code; U.name = name; store.set("herd-name", name);
