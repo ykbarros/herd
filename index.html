@@ -79,6 +79,7 @@
   .mode .blob{position:absolute;top:-50px;right:-40px;width:150px;height:150px;border-radius:50%;background:var(--mc);opacity:.16;filter:blur(6px)}
   .mode .name{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:-.03em;text-transform:uppercase;color:var(--mc);position:relative;line-height:1}
   .mode .pitch{position:relative;color:var(--ink);font-size:15px;line-height:1.35}
+  .mode .ppl{position:relative;color:var(--ink-dim);font-size:12.5px;font-weight:700}
 
   /* buttons */
   .cta{width:100%;padding:18px;border-radius:20px;background:var(--accent);color:var(--accent-ink);
@@ -1362,7 +1363,7 @@ const SWAPS = {
 
 const MODES = {
   herd: {
-    get name() { return L("Herd Mentality", "이심전심"); }, color: "var(--m-herd)", min: 4, max: 20,
+    get name() { return L("Herd Mentality", "이심전심"); }, color: "var(--m-herd)", min: 4, max: 20, get ppl() { return L("4–20 players · everyone for themselves", "4~20명 · 개인전"); },
     get pitch() { return L("Everyone answers the same question in secret. Match the most popular answer to earn a cow. Don't end up with the pink cow.", "같은 질문에 모두 몰래 답해요. 가장 많이 나온 답을 쓰면 소를 한 마리 받아요. 분홍 소는 피하세요."); },
     get rules() { return [
       L("Everyone secretly answers the same question.", "같은 질문에 모두 몰래 답해요."),
@@ -1373,7 +1374,7 @@ const MODES = {
     ]; }
   },
   green: {
-    get name() { return L("Green Team Wins", "초록팀 우승"); }, color: "var(--m-green)", min: 3, max: 20,
+    get name() { return L("Green Team Wins", "초록팀 우승"); }, color: "var(--m-green)", min: 3, max: 20, get ppl() { return L("3–20 players · everyone for themselves", "3~20명 · 개인전"); },
     get pitch() { return L("Fill in the blank, pick this or that, or choose from a list. Give the most popular answer to get on the Green Team and stay there.", "빈칸을 채우거나 보기에서 고르세요. 가장 많이 나온 답을 맞혀서 초록팀에 들어가고, 계속 버티세요."); },
     get rules() { return [
       L("Everyone starts on the <b>Orange Team</b> and secretly answers the same question.", "모두 <b>주황팀</b>에서 시작해요. 같은 질문에 몰래 답하세요."),
@@ -1829,6 +1830,7 @@ const modeCard = k => {
     <span class="swatch"></span><span class="blob"></span>
     <span class="name">${m.name}</span>
     <span class="pitch">${m.pitch}</span>
+    <span class="ppl">${m.ppl}</span>
   </button>`;
 };
 const rulesBlock = k => `<ol class="rules">${MODES[k].rules.map(r => `<li><span>${r}</span></li>`).join("")}</ol>`;
