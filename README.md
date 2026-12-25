@@ -13,7 +13,7 @@ Typed answers are grouped automatically, ignoring capital letters, punctuation, 
 that mean the same thing ("Coke" and "Coca-Cola"): tap one group, then tap the group it belongs with.
 
 ## English and Korean
-Tap **EN / 한국어** to switch. Rules, buttons and questions all change. In a room, each phone picks its own language and everyone still gets the same question. When answers come in both languages, the host merges the ones that match. The choice is saved in the browser and shared with the other games on the same site. `?lang=ko` or `?lang=en` in the address overrides it, and a first visit follows the phone's language.
+Tap **EN / 한국어** to switch. Rules, buttons and questions all change. In a room, each phone picks its own language and everyone still gets the same question. When answers come in both languages, the host merges the ones that match. The choice is saved in the browser and shared with the other games on the same site. `?lang=ko` or `?lang=en` in the address overrides it, and a first visit starts in English.
 
 ## Two ways to play
 - **One phone:** pass it around and answer in secret.
