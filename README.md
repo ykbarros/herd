@@ -12,6 +12,9 @@ In both games, if two answers tie for most popular, nobody scores (nobody goes G
 Typed answers are grouped automatically, ignoring capital letters, punctuation, "the/a" and plurals. Before scoring, the host can merge groups
 that mean the same thing ("Coke" and "Coca-Cola"): tap one group, then tap the group it belongs with.
 
+## English and Korean
+Tap **EN / 한국어** to switch. Rules, buttons and questions all change. In a room, each phone picks its own language and everyone still gets the same question. When answers come in both languages, the host merges the ones that match. The choice is saved in the browser and shared with the other games on the same site. `?lang=ko` or `?lang=en` in the address overrides it, and a first visit follows the phone's language.
+
 ## Two ways to play
 - **One phone:** pass it around and answer in secret.
 - **Rooms:** the host taps *Start a room* and shares the 4-letter code or invite link. Everyone answers on their own phone.
